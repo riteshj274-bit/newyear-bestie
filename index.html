@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 💙</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#2b5876,#4e4376);
+  color: #fff;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 850px;
+  padding: 40px 20px;
+  animation: fadeIn 2s ease;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 25px;
+}
+
+p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  opacity: 0;
+  animation: slideUp 1.2s forwards;
+}
+
+p:nth-child(2){animation-delay:0.5s;}
+p:nth-child(3){animation-delay:1.2s;}
+p:nth-child(4){animation-delay:2s;}
+p:nth-child(5){animation-delay:2.8s;}
+p:nth-child(6){animation-delay:3.6s;}
+p:nth-child(7){animation-delay:4.4s;}
+
+button {
+  display: block;
+  margin: 40px auto 10px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 30px;
+  background: #ffd369;
+  color: #000;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,.3);
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: rgba(255,255,255,0.6);
+  animation: float 7s linear infinite;
+  font-size: 18px;
+}
+
+@keyframes float {
+  0% {transform: translateY(0); opacity: 0;}
+  10% {opacity: 1;}
+  100% {transform: translateY(-110vh); opacity: 0;}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes slideUp {
+  from {opacity:0; transform: translateY(25px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup div {
+  background: #fff;
+  color: #000;
+  padding: 30px;
+  border-radius: 18px;
+  max-width: 85%;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy New Year, Dear 💙</h1>
+
+  <p>You are the most unexpected thing that happened in my life.  
+  Our unexpected trip, staying in the same hotel — everything was unplanned, yet so special.</p>
+
+  <p>I love sharing everything with you.  
+  You are my comfort zone, my yapping station, my secret station, and a ray of sunshine in my life.</p>
+
+  <p>Because of you, the ending of 2025 became beautiful for me.</p>
+
+  <p>I’m sorry if I ever hurt your feelings or didn’t give you the love you deserved.</p>
+
+  <p>I don’t know what our future holds, but I know this —  
+  I’ll always be your best friend. Forever.</p>
+
+  <p>Thank you for listening, understanding, guiding, praying, and caring about my career more than I do.</p>
+
+  <button onclick="openPopup()">One Last Thing 💫</button>
+</div>
+
+<div class="popup" id="popup">
+  <div>
+    <h2>💙 Dr. Vaishnavi 💙</h2>
+    <p>
+      I wish you a great new year, a great future, and an amazing career.<br><br>
+      May God fulfill all your wishes in 2026.<br>
+      Stay happy. Stay healthy.<br>
+      Keep smiling 😊
+    </p>
+    <button onclick="closePopup()">Happy New Year 🎉</button>
+  </div>
+</div>
+
+<script>
+function openPopup(){
+  document.getElementById('popup').style.display = 'flex';
+}
+function closePopup(){
+  document.getElementById('popup').style.display = 'none';
+}
+
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerText = Math.random() > 0.5 ? '💙' : '✨';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (14 + Math.random() * 20) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 450);
+</script>
+
+</body>
+</html>
